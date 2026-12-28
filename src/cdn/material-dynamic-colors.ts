@@ -1,5 +1,5 @@
 import { IMaterialDynamicColorsTheme, IMaterialDynamicColorsKeyColors } from "./interfaces";
-import { themeFromSourceColor, themeFromImage, argbFromHex, hexFromArgb, Theme, CorePalette, Scheme } from "@material/material-color-utilities";
+import { themeFromSourceColor, themeFromImage, argbFromHex, hexFromArgb, Theme, CorePalette, Scheme, CustomColor, customColor } from "@material/material-color-utilities";
 
 function themeToJson(theme: Theme) {
   let json = JSON.parse(JSON.stringify(theme.schemes));
@@ -48,7 +48,7 @@ function themeFromKeyColors(keyColors: IMaterialDynamicColorsKeyColors): Theme {
     if (typeof value !== "string" || !/^\#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(value)) throw new Error(`invalid ${name} color`);
     colors[name] = argbFromHex(value);
   }
-
+  
   let palette = CorePalette.fromColors(colors);
 
   return {
