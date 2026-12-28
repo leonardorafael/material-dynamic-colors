@@ -30,8 +30,8 @@ const colors =
             process.exit(1)
         })
 
-if (typeof source === 'object' && !colors.light.primary) {
-    console.error('Error: invalid key colors')
+if (!colors.light.primary) {
+    console.error(typeof source === 'object' ? 'Error: invalid key colors' : 'Error: invalid color or image')
     process.exit(1)
 }
 
